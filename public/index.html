@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registre · La revelación</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><h1>La revelación</h1><span class="sub">Presentació de producte i còctel · La Pedrera, Barcelona</span>
+<nav><a href="/scan.html">Escàner</a><a href="/admin.html">Administració</a></nav></header>
+<main>
+<div class="card" id="intro">
+ <h2>Registra't i rep el teu QR</h2>
+ <p>Amb aquest formulari reserves la teva plaça. En acabar, et surt un QR personal que has d'ensenyar a la porta. No et demanem el DNI. Els dos últims camps ens ajuden a preparar l'acte per a tothom.</p>
+ <p class="hint">Aquesta és una demostració: no facis servir dades reals que no vulguis que es guardin en aquest servidor de prova.</p>
+</div>
+<form class="card" id="f" novalidate>
+ <label for="name">Nom i cognoms</label><input type="text" id="name" autocomplete="name" required><div class="err" id="e-name" role="alert"></div>
+ <label for="company">Empresa</label><input type="text" id="company" autocomplete="organization" required><div class="err" id="e-company" role="alert"></div>
+ <label for="email">Correu electrònic</label><input type="email" id="email" autocomplete="email" required><div class="err" id="e-email" role="alert"></div>
+ <label for="needs">Necessitats d'accessibilitat (opcional)</label><textarea id="needs" placeholder="Per exemple: ruta sense esglaons, bucle d'inducció, seient a prop de la sortida"></textarea><div class="err" id="e-needs" role="alert"></div>
+ <label for="allergies">Al·lèrgies o intoleràncies (opcional)</label><textarea id="allergies"></textarea><div class="err" id="e-allergies" role="alert"></div>
+ <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="web">No omplir</label><input type="text" id="web" tabindex="-1" autocomplete="off"></div>
+ <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px"><input type="checkbox" id="consent" style="width:22px;height:22px;flex:none;margin-top:2px"><span>Accepto que s'utilitzin les meves dades només per gestionar l'accés a l'acte. S'esborraran quatre setmanes després de l'esdeveniment.</span></label><div class="err" id="e-consent" role="alert"></div>
+ <p style="margin-top:18px"><button type="submit" id="send">Registrar-me</button></p>
+ <div class="err" id="e-form" role="alert"></div>
+</form>
+</main>
+<script src="/register.js" type="module"></script>
+</body>
+</html>

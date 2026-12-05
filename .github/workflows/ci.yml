@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Proves unitàries
+        run: npm test
+      - name: Proves d'extrem a extrem (Worker i D1 en local)
+        run: |
+          cp .dev.vars.example .dev.vars
+          npm run setup
+          npx wrangler dev --local --persist-to .wrangler/state --port 8787 > dev.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf localhost:8787/api/health && break; sleep 1; done
+          npm run test:e2e
+      - name: El desplegament es pot construir
+        run: npx wrangler deploy --dry-run

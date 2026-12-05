@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administració · La revelación</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><h1>Tauler d'accessos</h1><span class="sub" id="upd"></span><nav><a href="/">Registre</a><a href="/scan.html">Escàner</a></nav></header>
+<main>
+<section class="card" id="login">
+ <h2>Entrar com a administració</h2>
+ <label for="pin">PIN d'administració</label><input type="password" id="pin" inputmode="numeric" autocomplete="off">
+ <div class="err" id="e-login" role="alert"></div><p><button id="btnLogin">Entrar</button></p>
+</section>
+
+<section id="app" class="hidden">
+ <div class="tabs" role="tablist">
+  <button role="tab" id="t-live" aria-selected="true">En directe</button>
+  <button role="tab" id="t-guests" aria-selected="false">Convidats</button>
+  <button role="tab" id="t-tools" aria-selected="false">Eines</button>
+ </div>
+
+ <div id="p-live">
+  <div class="kpis">
+   <div class="card kpi"><span>Convidats a dins</span><b id="kIn">0 / 150</b><div class="bar"><i id="bIn" style="width:0"></i></div></div>
+   <div class="card kpi"><span>Aforament de la Sala Gaudí</span><b id="kCap">29 / 185</b><div class="bar cap"><i id="bCap" style="width:0"></i></div><span class="hint" id="kTeam"></span></div>
+   <div class="card kpi"><span>Incidències</span><b id="kInc">0</b><span class="hint" id="kIncD"></span></div>
+  </div>
+  <div class="card"><h2>Torns del taller de trencadís</h2><div class="turns" id="turns"></div></div>
+  <div class="card"><h2>Últimes lectures</h2><div class="scroll"><table><thead><tr><th>Hora</th><th>Lector</th><th>Resultat</th><th>Nom</th></tr></thead><tbody id="feed"></tbody></table></div></div>
+ </div>
+
+ <div id="p-guests" class="hidden">
+  <div class="card"><div class="row"><div style="flex:2 1 240px"><label for="gq" style="margin-top:0">Cerca</label><input type="search" id="gq"></div><div class="hint" id="gcount"></div></div>
+  <div class="scroll" style="margin-top:10px;max-height:560px"><table><thead><tr><th>Nom</th><th>Empresa</th><th>Carnet</th><th>Torn</th><th>Estat</th><th>Necessitats</th><th>QR</th></tr></thead><tbody id="gl"></tbody></table></div></div>
+ </div>
+
+ <div id="p-tools" class="hidden">
+  <div class="card"><h2>Obrir l'escàner al mòbil</h2><p class="hint">Escaneja aquest QR amb el mòbil del personal per obrir l'escàner.</p><div class="qrbox" id="scanQr" style="max-width:240px"></div><p class="hint" id="scanUrl"></p></div>
+  <div class="card"><h2>Dades de prova</h2>
+   <p class="hint">Crea convidats fictius (marcats com a prova) per assajar. No són persones reals.</p>
+   <div class="row"><div><label for="nSeed" style="margin-top:0">Quants</label><input type="number" id="nSeed" value="150" min="1" max="150"></div><button id="seed">Crear convidats de prova</button></div>
+   <p><button class="sec" id="print">Imprimir fulla de QR (12 convidats)</button> <button class="sec" id="resetCk">Esborrar només les lectures (tornar a assajar)</button></p>
+  </div>
+  <div class="card"><h2>Registre i RGPD</h2>
+   <p><button class="sec" id="csv">Descarregar el registre en CSV</button></p>
+   <p class="hint">Quatre setmanes després de l'acte (E+4) s'esborren totes les dades personals. Escriu ESBORRAR per confirmar.</p>
+   <div class="row"><input type="text" id="conf" placeholder="ESBORRAR"><button class="red" id="erase">Esborrar totes les dades</button></div>
+  </div>
+  <div class="hint" id="toolMsg" role="status"></div>
+ </div>
+</section>
+</main>
+<div class="qrgrid" id="qrgrid"></div>
+<script src="/vendor/qrcode.js"></script>
+<script src="/admin.js" type="module"></script>
+</body>
+</html>

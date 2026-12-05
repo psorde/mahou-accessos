@@ -1,0 +1,24 @@
+name = "mahou-accessos"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mahou-accessos"
+database_id = "c360b013-57f0-4a6d-b3c4-3d1353cc06d1"
+
+[vars]
+TEAM = "29"          # equip i proveïdors (Fase 4: 179 de 185)
+CAPACITY = "185"     # aforament de la Sala Gaudí
+GUEST_MAX = "150"
+ENFORCE_HOURS = "0"  # "1" per rebutjar lectures abans de les portes
+DOORS_OPEN = "18:30"
+LATE_FROM = "19:00"
+LATE_UNTIL = "19:40"

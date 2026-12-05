@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E1A17"><link rel="manifest" href="/manifest.webmanifest">
+<title>Escàner · La revelación</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+#cam{position:relative;background:#000;border-radius:10px;overflow:hidden;border:2px solid var(--carbo);min-height:200px}
+#video{width:100%;display:block;max-height:46vh;object-fit:cover}
+#frame{position:absolute;inset:18% 18%;border:4px solid rgba(255,255,255,.85);border-radius:14px;pointer-events:none}
+#ov{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;padding:24px;color:#fff}
+#ov.ok{background:var(--verd)}#ov.late,#ov.early,#ov.full{background:var(--ocre);color:var(--carbo)}#ov.dup{background:var(--roig)}#ov.invalid,#ov.nolist{background:var(--carbo)}
+#ov h2{font-size:34px;margin:0 0 8px}#ov .who{font-size:28px;font-weight:700;margin:0}#ov p{font-size:19px;margin:8px 0}
+#ov .need{background:#fff;color:var(--carbo);border-radius:8px;padding:10px 12px;font-weight:700}
+#ov button{margin-top:18px;background:#fff;color:var(--carbo);border-color:#fff;font-size:20px;padding:14px}
+.status{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+</style>
+</head>
+<body>
+<header class="top"><h1>Escàner d'accessos</h1><span class="sub" id="who"></span><nav><a href="/">Inici</a><a href="/admin.html">Admin</a></nav></header>
+<main>
+<section class="card" id="login">
+ <h2>Entrar com a personal</h2>
+ <label for="pin">PIN</label><input type="password" id="pin" inputmode="numeric" autocomplete="off">
+ <div class="err" id="e-login" role="alert"></div>
+ <p><button id="btnLogin">Entrar</button></p>
+</section>
+
+<section id="app" class="hidden">
+ <div class="status">
+  <span class="chip ok" id="net">Amb connexió</span>
+  <span class="chip" id="pend">0 pendents</span>
+  <span class="chip" id="count">Dins 0 / 150</span>
+  <label style="margin:0;display:inline-flex;gap:6px;align-items:center;font-weight:400">Lector
+   <select id="reader" style="width:auto;padding:6px"><option>A</option><option>B</option><option>C</option></select></label>
+ </div>
+ <div id="cam"><video id="video" playsinline muted></video><div id="frame"></div></div>
+ <canvas id="cv" class="hidden"></canvas>
+ <p class="hint" id="camMsg">Apunta la càmera al QR del convidat.</p>
+ <div class="card">
+  <label for="manual">Codi escrit a mà (si la càmera no va)</label>
+  <div class="row"><input type="text" id="manual" autocomplete="off" placeholder="MHU1.…" style="flex:3 1 200px"><button id="goManual" style="flex:1 1 90px">Llegir</button></div>
+ </div>
+ <div class="card">
+  <h2>Llista de suport</h2>
+  <div class="row"><div style="flex:2 1 200px"><label for="q" style="margin-top:0">Cerca per nom o empresa</label><input type="search" id="q"></div>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400;flex:1 1 170px"><input type="checkbox" id="dni" style="width:22px;height:22px"> He comprovat el DNI</label></div>
+  <div class="scroll" style="margin-top:10px;max-height:300px"><table><tbody id="list"></tbody></table></div>
+ </div>
+ <div class="card">
+  <h2>Opcions</h2>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sound" style="width:22px;height:22px"> So en cada lectura</label>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sim" style="width:22px;height:22px"> Simular que cau la xarxa (per assajar el mode sense connexió)</label>
+  <p><button class="sec" id="syncNow">Sincronitzar ara</button> <button class="sec" id="logout">Tancar sessió</button></p>
+  <div id="syncMsg" class="hint" role="status"></div>
+ </div>
+</section>
+</main>
+<div id="ov" class="hidden" role="alertdialog" aria-live="assertive"></div>
+<script src="/vendor/jsQR.js"></script>
+<script src="/scan.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "mahou-accessos",
+  "version": "1.0.0",
+  "description": "Control d'accessos per a un acte de 150 persones: QR signat, escàner PWA sense connexió i tauler en directe",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "dev": "wrangler dev --local --persist-to .wrangler/state",
+    "deploy": "wrangler deploy",
+    "test:e2e": "node --test tests/e2e.mjs",
+    "setup": "wrangler d1 execute DB --local --persist-to .wrangler/state --file=schema.sql"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "private": true,
+  "type": "module"
+}

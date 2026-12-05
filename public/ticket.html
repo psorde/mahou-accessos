@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El teu QR · La revelación</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><h1>La revelación</h1><span class="sub">El teu accés</span></header>
+<main>
+<div class="card" id="box" style="text-align:center">
+ <p id="msg">Carregant…</p>
+ <div id="ok" class="hidden">
+  <h2 id="who" style="font-size:24px;margin-bottom:2px"></h2>
+  <p id="co" style="margin-top:0"></p>
+  <div class="qrbox" id="qr" role="img" aria-label="El teu QR d'accés"></div>
+  <p><span class="stripe" id="stripe"></span> Torn del taller de trencadís: <b id="turn"></b></p>
+  <p class="hint">Ensenya aquest QR a la porta. Pots fer una captura de pantalla per si no tens cobertura. És personal: només es pot llegir una vegada.</p>
+  <p><a class="btn" id="dl" download="el-meu-qr.svg">Descarregar el QR</a> <a class="btn sec" id="mail">Enviar-me l'enllaç per correu</a></p>
+ </div>
+</div>
+</main>
+<script src="/vendor/qrcode.js"></script>
+<script src="/ticket.js" type="module"></script>
+</body>
+</html>
