@@ -24,7 +24,9 @@ La Fase 4 demana que entrin 150 convidats en 30 minuts per dos punts de lectura,
 - **QR personal signat.** El QR només porta un identificador i una signatura. No porta cap dada personal.
 - **Escàner PWA** (s'instal·la al mòbil des del navegador). Llegeix el QR amb la càmera, o amb el codi escrit si falla, i mostra a pantalla completa verd, ocre, vermell o negre, amb text. Ensenya les necessitats d'accessibilitat del convidat perquè l'hostessa l'acompanyi.
 - **Mode sense connexió.** El lector baixa la llista abans de l'acte, valida els QR en local i guarda les lectures en una cua. Quan torna la xarxa, les sincronitza. Si dos lectors han llegit el mateix QR sense xarxa, es detecta en sincronitzar i queda registrat com a **doble lectura**.
-- **Tauler en directe** per a l'organització: convidats a dins, aforament, torns, incidències i últimes lectures.
+- **Tauler en directe** per a l'organització: convidats a dins, aforament, torns, incidències, gràfic del flux d'entrada (acumulat i per interval), ritme per minut contra l'objectiu de 5/min, previsió de quan hi haurà tothom, estat de cada lector i latència de l'API. Té **mode projector**.
+- **Simulador d'arribada**: fa passar els 150 convidats per l'API real amb dos lectors en línia, un tercer sense connexió que sincronitza al final, QR repetits i QR falsificats. Serveix per assajar i per a la demo.
+- **Convidats de prova amb casuístiques**: necessitats d'accessibilitat (cadira de rodes, bucle d'inducció, baixa visió…), al·lèrgies (celíacs, amb la cervesa 0,0 sense gluten), premsa amb carnet ocre i diverses persones de la mateixa empresa.
 - **Llista de suport** amb cerca i entrada manual, que només es pot fer si s'ha comprovat el DNI.
 - **RGPD.** Exportació del registre en CSV i botó d'esborrat total (E+4).
 
@@ -66,6 +68,8 @@ Un únic Worker serveix la web i l'API. No hi ha cap pas de compilació: el fron
 
 **Accessos del personal.** Dos PIN (personal i administració) donen un token signat que caduca en 12 hores. Els intents de PIN i els registres tenen límit per IP.
 
+**Una sola anada a la base de dades.** El tauler fa set consultes en un únic `batch` de D1 i retorna el temps a la capçalera `Server-Timing`. El tauler mostra la latència real (mediana de les últimes 20 peticions).
+
 **Capçaleres.** Content-Security-Policy estricta (`script-src 'self'`, sense inline), sense CDN, càmera només per al mateix origen, i exportació CSV protegida contra la injecció de fórmules.
 
 **Accessibilitat.** Etiquetes a tots els camps, `aria-live` als resultats, contrast alt, text gran i mai només color: cada color porta també un text i una icona. Resultats a pantalla completa pensats per llegir-se de lluny i amb una mà.
@@ -94,6 +98,15 @@ npm test            # unitàries: signatura, torns, regles d'hora, validació
 npm run test:e2e    # amb el servidor en marxa: 10 proves de l'API
 python3 tests/ui_camera.py   # opcional: Chromium amb càmera simulada que mostra un QR
 ```
+
+Vídeo de la demo (≈3 min, amb subtítols i una càmera simulada que mostra un QR real):
+
+```bash
+npx playwright install chromium
+npm run video -- demo-video      # deixa demo-video/video_proyecto_demo.webm
+```
+
+Contra producció: `BASE=https://mahou-accessos.psorde.workers.dev STAFF_PIN=… ADMIN_PIN=… npm run video`. Atenció: esborra les dades i crea convidats de prova.
 
 La càmera del navegador només funciona des de `https` o `localhost`.
 
@@ -129,6 +142,7 @@ src/lib/logic.js    torns, regles d'hora, validació (sense base de dades)
 schema.sql          taules de D1
 public/             pàgines, escàner PWA, service worker, llibreries
 tests/              unitàries, extrem a extrem i prova amb càmera
+scripts/demo-video.mjs   grava el vídeo de la demo amb Playwright
 docs/GUIO-EXPOSICIO.md   guió de la demo per al 22 de gener
 ```
 

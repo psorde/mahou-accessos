@@ -34,6 +34,17 @@ Durada: 4 minuts dins l'exposició de la Fase 4. Si el temps és curt, es fan no
 | 9 | Ensenyes l'aforament | 31 / 185, amb els 29 de l'equip | «És el càlcul de la Fase 4: 179 de 185.» |
 | 10 | Eines > Esborrar totes les dades | Registres a zero | «A E+4 s'esborra tot, com diu el RGPD.» |
 
+## Final espectacular (2 minuts)
+
+| Pas | Què fas | Què veu el tribunal | Què dius |
+|---|---|---|---|
+| 11 | Administració > Eines > **Simular l'arribada** (1 minut) i tornes a «En directe» | La corba d'entrades puja, el ritme per minut i la previsió canvien sols, els lectors A i B treballen | «Això són 150 convidats passant per la mateixa API que fa servir l'escàner, amb dos lectors.» |
+| 12 | Cliques **Mode projector** | Xifres grans: 150 / 150, 179 / 185 | «És el que veuria l'organització a la porta.» |
+| 13 | Ensenyes les incidències | QR repetits, QR no vàlids i 2 dobles lectures del lector C | «El lector C ha treballat sense xarxa i, en sincronitzar, el sistema ha detectat les dobles lectures.» |
+| 14 | Ensenyes GitHub > Actions | CI en verd i desplegament automàtic | «Cada canvi passa 19 proves abans de publicar-se sol.» |
+
+Si falla la xarxa el dia de l'exposició: posa el vídeo `video_proyecto_demo.webm` (2 min 40 s), que ensenya el mateix.
+
 ## Preguntes que et poden fer
 
 - **Per què no una eina ja feta, com Eventbrite?** Eventbrite Organizer també llegeix QR i té mode sense connexió, i per a l'acte real és una opció vàlida. Aquest prototip demostra que entenc el que passa per sota i que es pot fer sense pagar. Si no es pot mantenir, es fa servir l'eina feta.

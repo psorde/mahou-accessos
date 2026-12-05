@@ -77,14 +77,27 @@ async function doScan(env, cfg, q) {
   return { result: ts === 'late' ? 'late' : 'ok', guest: pub(g), at: atIso, lateUntil: cfg.lateUntil, method };
 }
 
+// Tot el tauler surt d'una sola anada i tornada a D1 (batch): set consultes, una latència.
 async function stats(env, cfg) {
-  const inside = (await env.DB.prepare('SELECT COUNT(*) AS n FROM checkins').first()).n;
-  const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM guests').first()).n;
-  const per = await env.DB.prepare('SELECT g.turn AS turn, COUNT(*) AS registered, COUNT(c.guest_id) AS inside FROM guests g LEFT JOIN checkins c ON c.guest_id = g.id GROUP BY g.turn').all();
+  const t0 = Date.now();
+  const q = (sql) => env.DB.prepare(sql);
+  const [cIn, cTot, per, kinds, recent, arr, rd] = await env.DB.batch([
+    q('SELECT COUNT(*) AS n FROM checkins'),
+    q('SELECT COUNT(*) AS n FROM guests'),
+    q('SELECT g.turn AS turn, COUNT(*) AS registered, COUNT(c.guest_id) AS inside FROM guests g LEFT JOIN checkins c ON c.guest_id = g.id GROUP BY g.turn'),
+    q('SELECT kind, COUNT(*) AS n FROM events GROUP BY kind'),
+    q('SELECT e.id, e.at, e.reader, e.kind, e.detail, g.name FROM events e LEFT JOIN guests g ON g.id = e.guest_id ORDER BY e.id DESC LIMIT 30'),
+    q('SELECT at FROM checkins ORDER BY at'),
+    q("SELECT reader, COUNT(*) AS n, SUM(kind IN ('dup','conflict','invalid','nolist','full')) AS bad, SUM(detail = 'offline') AS offline, MAX(at) AS last FROM events WHERE reader NOT IN ('', 'admin') GROUP BY reader ORDER BY reader"),
+  ]);
+  const dbMs = Date.now() - t0;
+  const inside = cIn.results[0].n;
   const perTurn = [1, 2, 3, 4, 5].map((t) => { const r = per.results.find((x) => x.turn === t); return { turn: t, time: TURN_TIMES[t - 1], registered: r ? r.registered : 0, inside: r ? r.inside : 0 }; });
-  const kinds = await env.DB.prepare('SELECT kind, COUNT(*) AS n FROM events GROUP BY kind').all();
-  const recent = await env.DB.prepare('SELECT e.id, e.at, e.reader, e.kind, e.detail, g.name FROM events e LEFT JOIN guests g ON g.id = e.guest_id ORDER BY e.id DESC LIMIT 30').all();
-  return { inside, total, guestMax: cfg.guestMax, team: cfg.team, capacity: cfg.capacity, used: inside + cfg.team, perTurn, kinds: Object.fromEntries(kinds.results.map((k) => [k.kind, k.n])), recent: recent.results, now: new Date().toISOString() };
+  return {
+    inside, total: cTot.results[0].n, guestMax: cfg.guestMax, team: cfg.team, capacity: cfg.capacity, used: inside + cfg.team, perTurn,
+    kinds: Object.fromEntries(kinds.results.map((k) => [k.kind, k.n])), recent: recent.results,
+    arrivals: arr.results.map((r) => r.at), readers: rd.results, dbMs, now: new Date().toISOString(),
+  };
 }
 
 const csvCell = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
@@ -169,7 +182,10 @@ export default {
         return json({ guests, checkins: Object.fromEntries(cks.map((c) => [c.guest_id, { at: c.at, reader: c.reader }])), config: cfg, generatedAt: new Date().toISOString() });
       }
 
-      if (path === '/api/stats' && m === 'GET') return json(await stats(env, cfg));
+      if (path === '/api/stats' && m === 'GET') {
+        const s = await stats(env, cfg);
+        const r = json(s); r.headers.set('server-timing', 'd1;desc="D1 batch";dur=' + s.dbMs); return r;
+      }
 
       // Només administració.
       if (path.startsWith('/api/admin/') || path === '/api/export.csv' || path === '/api/guests') {
@@ -197,7 +213,7 @@ export default {
             if (existing.has(f.email)) continue;
             const turn = pickTurn(rows, f.company); if (!turn) break;
             rows.push({ turn, company: f.company });
-            stmts.push(env.DB.prepare('INSERT INTO guests (name, company, email, stripe, turn, consent_at, created_at, is_demo) VALUES (?, ?, ?, ?, ?, ?, ?, 1)').bind(f.name, f.company, f.email, f.stripe, turn, nowIso, nowIso));
+            stmts.push(env.DB.prepare('INSERT INTO guests (name, company, email, needs, allergies, stripe, turn, consent_at, created_at, is_demo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)').bind(f.name, f.company, f.email, f.needs, f.allergies, f.stripe, turn, nowIso, nowIso));
             made++;
           }
           if (stmts.length) await env.DB.batch(stmts);

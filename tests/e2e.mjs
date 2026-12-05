@@ -71,6 +71,10 @@ test('convidats de prova, aforament i torns equilibrats', async () => {
   assert.equal(st.total, 150); assert.deepEqual(st.perTurn.map((t) => t.registered), [30, 30, 30, 30, 30]);
   assert.equal((await call('/api/register', { method: 'POST', body: { name: 'Pau Gil Sanz', company: 'Z', email: 'pau@exemple.cat', consent: true } })).status, 409);
   assert.equal(st.used, st.inside + 29);
+  assert.equal(st.arrivals.length, st.inside);
+  assert.ok(st.readers.length >= 1 && typeof st.dbMs === 'number');
+  const gl = (await call('/api/guests', { token: admin })).body.guests;
+  assert.ok(gl.some((x) => x.needs) && gl.some((x) => x.allergies) && gl.some((x) => x.stripe === 'ocre'));
 });
 test('exportació CSV i esborrat RGPD', async () => {
   const c = await fetch(BASE + '/api/export.csv', { headers: { authorization: 'Bearer ' + admin } });

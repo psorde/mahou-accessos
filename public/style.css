@@ -56,3 +56,20 @@ th{background:var(--crema);position:sticky;top:0;z-index:1}
  .qrgrid svg{width:100%;height:auto}
 }
 @media (max-width:560px){.turns{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.turns div{padding:4px;font-size:12px}}
+button.sm{padding:5px 12px;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.metrics div{border:2px solid var(--carbo);border-radius:8px;padding:8px 10px}
+.metrics span,.metrics small{display:block;font-size:13px;color:#3a342e}
+.metrics b{font-size:28px;display:block;line-height:1.15}
+.flow svg{display:block;width:100%;height:auto}
+.readers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.readers>div{border:2px solid var(--carbo);border-radius:8px;padding:8px 10px;font-size:14px}
+.readers b{font-size:18px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle;border:2px solid var(--carbo)}
+.dot.on{background:var(--verd)}.dot.idle{background:var(--ocre)}
+body.proj header.top nav a,body.proj .tabs{display:none}
+body.proj main{max-width:none;padding:20px 28px}
+body.proj .kpi b{font-size:64px}
+body.proj .metrics b{font-size:44px}
+body.proj .turns b{font-size:34px}
+body.proj{font-size:20px}

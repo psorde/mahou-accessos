@@ -7,10 +7,12 @@
     "dev": "wrangler dev --local --persist-to .wrangler/state",
     "deploy": "wrangler deploy",
     "test:e2e": "node --test tests/e2e.mjs",
-    "setup": "wrangler d1 execute DB --local --persist-to .wrangler/state --file=schema.sql"
+    "setup": "wrangler d1 execute DB --local --persist-to .wrangler/state --file=schema.sql",
+    "video": "node scripts/demo-video.mjs"
   },
   "license": "MIT",
   "devDependencies": {
+    "playwright": "^1.65.2",
     "wrangler": "^4.171.0"
   },
   "dependencies": {

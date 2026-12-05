@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top"><h1>Tauler d'accessos</h1><span class="sub" id="upd"></span><nav><a href="/">Registre</a><a href="/scan.html">Escàner</a></nav></header>
+<header class="top"><h1>Tauler d'accessos</h1><span class="sub" id="upd"></span><nav><button class="sec sm hidden" id="proj" aria-pressed="false">Mode projector</button><a href="/">Registre</a><a href="/scan.html">Escàner</a></nav></header>
 <main>
 <section class="card" id="login">
  <h2>Entrar com a administració</h2>
@@ -27,6 +27,16 @@
    <div class="card kpi"><span>Aforament de la Sala Gaudí</span><b id="kCap">29 / 185</b><div class="bar cap"><i id="bCap" style="width:0"></i></div><span class="hint" id="kTeam"></span></div>
    <div class="card kpi"><span>Incidències</span><b id="kInc">0</b><span class="hint" id="kIncD"></span></div>
   </div>
+  <div class="card">
+   <h2>Flux d'entrada</h2>
+   <div class="metrics">
+    <div><span>Ritme (últim minut)</span><b id="mRate">0</b><small>persones/min · objectiu 5</small></div>
+    <div><span>Previsió</span><b id="mEta">—</b><small id="mEtaD">per tenir tothom a dins</small></div>
+    <div><span>Latència API</span><b id="mLat">—</b><small id="mDb">D1 —</small></div>
+   </div>
+   <div id="flow" class="flow" role="img" aria-label="Gràfic d'entrades acumulades"></div>
+  </div>
+  <div class="card"><h2>Lectors</h2><div id="readers" class="readers"><p class="hint">Encara no hi ha lectors actius.</p></div></div>
   <div class="card"><h2>Torns del taller de trencadís</h2><div class="turns" id="turns"></div></div>
   <div class="card"><h2>Últimes lectures</h2><div class="scroll"><table><thead><tr><th>Hora</th><th>Lector</th><th>Resultat</th><th>Nom</th></tr></thead><tbody id="feed"></tbody></table></div></div>
  </div>
@@ -38,6 +48,11 @@
 
  <div id="p-tools" class="hidden">
   <div class="card"><h2>Obrir l'escàner al mòbil</h2><p class="hint">Escaneja aquest QR amb el mòbil del personal per obrir l'escàner.</p><div class="qrbox" id="scanQr" style="max-width:240px"></div><p class="hint" id="scanUrl"></p></div>
+  <div class="card"><h2>Simulador d'arribada</h2>
+   <p class="hint">Fa entrar els 150 convidats per l'API real, com si fossin a la porta: lectors A i B en línia, el lector C sense connexió que sincronitza al final (amb dobles lectures), QR repetits i QR falsificats. Abans esborra les lectures; els convidats es mantenen. Mira-ho a «En directe».</p>
+   <div class="row"><div><label for="simDur" style="margin-top:0">Durada</label><select id="simDur"><option value="60">1 minut (exposició)</option><option value="180">3 minuts</option><option value="600">10 minuts</option></select></div><button id="sim">Simular l'arribada</button><button class="sec hidden" id="simStop">Aturar</button></div>
+   <p class="hint" id="simMsg" role="status"></p>
+  </div>
   <div class="card"><h2>Dades de prova</h2>
    <p class="hint">Crea convidats fictius (marcats com a prova) per assajar. No són persones reals.</p>
    <div class="row"><div><label for="nSeed" style="margin-top:0">Quants</label><input type="number" id="nSeed" value="150" min="1" max="150"></div><button id="seed">Crear convidats de prova</button></div>

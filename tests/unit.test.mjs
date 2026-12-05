@@ -55,3 +55,14 @@ test('validació del registre', () => {
   assert.ok(validateRegistration({ ...ok, email: 'no-és-un-correu' }).email);
   assert.ok(validateRegistration({ ...ok, web: 'spam' }).web);
 });
+
+test('convidats de prova amb casuístiques: accessibilitat, al·lèrgies, premsa i empreses repetides', () => {
+  const g = fakeGuests(150);
+  assert.ok(g.filter((x) => x.needs).length >= 20);
+  assert.ok(g.filter((x) => x.allergies).length >= 25);
+  assert.ok(g.some((x) => /sense gluten/i.test(x.allergies)));
+  const press = g.filter((x) => x.stripe === 'ocre');
+  assert.ok(press.length >= 7 && press.every((x) => x.company.startsWith('Premsa')));
+  const byCo = {}; for (const x of g) byCo[x.company] = (byCo[x.company] || 0) + 1;
+  assert.ok(Object.values(byCo).some((n) => n >= 5));
+});
