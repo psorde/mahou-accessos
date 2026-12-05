@@ -1,13 +1,29 @@
 name: Desplegament
-# Només a mà (Actions > Desplegament > Run workflow). Cal definir els secrets del repositori
-# CLOUDFLARE_API_TOKEN i CLOUDFLARE_ACCOUNT_ID, i haver posat l'id de D1 a wrangler.toml.
+# Es desplega sol quan el CI passa a la branca main (proves unitàries i d'extrem a extrem).
+# També es pot llançar a mà: Actions > Desplegament > Run workflow.
+# Secrets del repositori: CLOUDFLARE_API_TOKEN i CLOUDFLARE_ACCOUNT_ID.
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://mahou-accessos.psorde.workers.dev
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -17,3 +33,10 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
+      - name: Comprovació de salut
+        run: |
+          for i in $(seq 1 10); do
+            curl -sf https://mahou-accessos.psorde.workers.dev/api/health && exit 0
+            sleep 3
+          done
+          echo "La web no respon després del desplegament" && exit 1

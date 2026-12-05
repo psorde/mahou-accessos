@@ -109,7 +109,7 @@ npx wrangler secret put ADMIN_PIN
 npx wrangler deploy                              # et dona una adreça https://….workers.dev
 ```
 
-També es pot fer des de GitHub Actions: `.github/workflows/deploy.yml` (cal definir `CLOUDFLARE_API_TOKEN` i `CLOUDFLARE_ACCOUNT_ID` com a secrets). Aquest workflow no l'he pogut provar sense el teu compte, així que la primera vegada convé fer-ho a mà.
+**Desplegament continu:** cada push a `main` passa el CI (proves unitàries i d'extrem a extrem) i, si surt en verd, `.github/workflows/deploy.yml` el publica a Cloudflare i comprova que la web respon. Secrets del repositori: `CLOUDFLARE_API_TOKEN` i `CLOUDFLARE_ACCOUNT_ID`.
 
 Abans de l'acte real: `ENFORCE_HOURS = "1"` a `wrangler.toml` perquè les portes no s'obrin abans de les 18:30.
 
